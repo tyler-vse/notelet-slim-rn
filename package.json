@@ -1,0 +1,29 @@
+{
+  "name": "notelet-slim-rn",
+  "version": "0.1.0",
+  "description": "Notelet for Expo — in-app release notes from App Store / Play What's New copy",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./parse-store-notes.cjs": "./parse-store-notes.cjs"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tyler-vse/notelet-slim-rn.git"
+  },
+  "peerDependencies": {
+    "@react-native-async-storage/async-storage": ">=2.0.0",
+    "expo-application": ">=55.0.0",
+    "expo-localization": ">=55.0.0",
+    "expo-symbols": ">=55.0.0",
+    "react": ">=19.0.0",
+    "react-native": ">=0.76.0"
+  },
+  "peerDependenciesMeta": {
+    "expo-symbols": {
+      "optional": true
+    }
+  }
+}
