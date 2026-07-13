@@ -1,0 +1,27 @@
+# Demo TestFlight app (local-only; not published with the package)
+/example/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+
+# Expo / metro
+.expo/
+dist/
+web-build/
+
+# Signing / ASC secrets
+*.p8
+*.p12
+*.mobileprovision
+credentials.json
+asc-app-id.txt
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
