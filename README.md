@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="design/icon/app-icon.png" width="128" height="128" alt="Notelet Spark Sheet icon" />
+</p>
+
 # Notelet Slim RN
 
 Cross-platform Expo / React Native release notes sheet inspired by [Notelet](https://github.com/mykolaharmash/notelet). Reuse your App Store and Google Play **What's New** copy in-app — one source of truth for store listings and upgrade prompts.
