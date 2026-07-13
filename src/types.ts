@@ -20,11 +20,16 @@ export type NoteletSlimVersionNotes = {
 export type NoteletSlimManifest = Record<string, NoteletSlimVersionNotes>;
 
 export type NoteletSlimTheme = {
+  /** Scrim / backdrop color behind the sheet (typically used at reduced opacity). */
   background: string;
+  /** Sheet card fill. */
   surface: string;
   text: string;
   textMuted: string;
+  /** Accent for icons and the primary CTA background. */
   accent: string;
+  /** Text color on the CTA (must contrast with `accent`). */
+  onAccent: string;
   border?: string;
 };
 
@@ -49,6 +54,7 @@ export const DEFAULT_THEME: NoteletSlimTheme = {
   text: '#f2f5f8',
   textMuted: '#8b98a5',
   accent: '#4f8ef7',
+  onAccent: '#ffffff',
   border: '#2e3842',
 };
 

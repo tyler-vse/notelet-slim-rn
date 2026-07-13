@@ -68,10 +68,18 @@ export function NoteletSlimSheet({
   return (
     <Modal
       visible={visible}
-      animationType="slide"
-      presentationStyle={Platform.OS === 'ios' ? 'pageSheet' : 'fullScreen'}
-      onRequestClose={onDismiss}>
-      <View style={[styles.container, { backgroundColor: theme.background }]}>
+      transparent
+      animationType="fade"
+      presentationStyle={Platform.OS === 'ios' ? 'overFullScreen' : undefined}
+      onRequestClose={onDismiss}
+      statusBarTranslucent>
+      <View style={styles.container}>
+        <Pressable
+          style={[styles.scrim, { backgroundColor: theme.background }]}
+          onPress={onDismiss}
+          accessibilityRole="button"
+          accessibilityLabel="Dismiss"
+        />
         <View style={[styles.sheet, { backgroundColor: theme.surface }]}>
           <View style={styles.header}>
             <Text style={[styles.title, { color: theme.text }]}>{config.title}</Text>
@@ -83,7 +91,8 @@ export function NoteletSlimSheet({
           <ScrollView
             style={styles.scroll}
             contentContainerStyle={styles.scrollContent}
-            showsVerticalScrollIndicator={false}>
+            showsVerticalScrollIndicator={false}
+            bounces={false}>
             {sections.map((section) => (
               <View key={section.title} style={styles.section}>
                 <Text style={[styles.sectionTitle, { color: theme.textMuted }]}>{section.title}</Text>
@@ -111,7 +120,9 @@ export function NoteletSlimSheet({
             onPress={onDismiss}
             accessibilityRole="button"
             accessibilityLabel={config.doneButtonLabel}>
-            <Text style={styles.doneButtonText}>{config.doneButtonLabel}</Text>
+            <Text style={[styles.doneButtonText, { color: theme.onAccent }]}>
+              {config.doneButtonLabel}
+            </Text>
           </Pressable>
         </View>
       </View>
@@ -124,14 +135,17 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
   },
+  scrim: {
+    ...StyleSheet.absoluteFillObject,
+    opacity: 0.45,
+  },
   sheet: {
-    flex: 1,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     paddingTop: 28,
     paddingHorizontal: 20,
-    paddingBottom: 24,
-    maxHeight: '92%',
+    paddingBottom: Platform.OS === 'ios' ? 34 : 24,
+    maxHeight: '90%',
   },
   header: {
     marginBottom: 16,
@@ -147,7 +161,8 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   scroll: {
-    flex: 1,
+    flexGrow: 0,
+    flexShrink: 1,
   },
   scrollContent: {
     paddingBottom: 16,
@@ -203,7 +218,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   doneButtonText: {
-    color: '#ffffff',
     fontSize: 17,
     fontWeight: '700',
   },

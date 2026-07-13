@@ -7,10 +7,14 @@ Built by [SetSync Central](https://setsynccentral.com); dogfooded in SetSync Cen
 ## Install from GitHub
 
 ```bash
-npm install github:tyler-vse/notelet-slim-rn#v0.1.0
+npm install github:tyler-vse/notelet-slim-rn#v0.1.1
 ```
 
 Peer dependencies: `expo-application`, `expo-localization`, `expo-symbols` (optional on Android), `@react-native-async-storage/async-storage`, `react`, `react-native`.
+
+## Presentation
+
+The sheet is a **transparent overlay** with a single content-height bottom card (not an iOS `pageSheet`). Theme `background` is the dimmed scrim; `surface` is the card. Use `onAccent` for CTA label color when `accent` is a light button fill (e.g. white).
 
 ## Usage
 
@@ -40,6 +44,14 @@ function AppNoteletHost({ children }: { children: React.ReactNode }) {
         visible={visible}
         sections={sections}
         appVersion={appVersion}
+        theme={{
+          background: '#000000', // scrim
+          surface: '#1a2027',
+          text: '#f2f5f8',
+          textMuted: '#8b98a5',
+          accent: '#4f8ef7',
+          onAccent: '#ffffff',
+        }}
         onDismiss={dismiss}
       />
     </>
