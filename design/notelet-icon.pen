@@ -1,0 +1,1183 @@
+{
+  "version": "2.14",
+  "children": [
+    {
+      "type": "frame",
+      "id": "mjYKC",
+      "x": 0,
+      "y": 0,
+      "name": "Notelet Icon Exploration",
+      "clip": true,
+      "width": 1400,
+      "height": 1200,
+      "fill": "$canvas",
+      "layout": "vertical",
+      "gap": 48,
+      "padding": 64,
+      "children": [
+        {
+          "type": "frame",
+          "id": "qoKcW",
+          "name": "Header",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 8,
+          "children": [
+            {
+              "type": "text",
+              "id": "nKor5",
+              "name": "Eyebrow",
+              "fill": "$ink-muted",
+              "content": "NOTELET SLIM RN",
+              "fontFamily": "Geist Mono",
+              "fontSize": 12,
+              "fontWeight": "normal",
+              "letterSpacing": 2
+            },
+            {
+              "type": "text",
+              "id": "FjHZv",
+              "name": "Title",
+              "fill": "$ink",
+              "content": "Icon concepts",
+              "fontFamily": "Geist",
+              "fontSize": 36,
+              "fontWeight": "600"
+            },
+            {
+              "type": "text",
+              "id": "TfBrc",
+              "name": "Subtitle",
+              "fill": "$ink-muted",
+              "content": "Release notes sheet · What's New · lightweight companion",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "GajaZ",
+          "name": "Concepts Row",
+          "width": "fill_container",
+          "gap": 40,
+          "children": [
+            {
+              "type": "frame",
+              "id": "O8whK",
+              "name": "Spark Sheet Column",
+              "width": 280,
+              "layout": "vertical",
+              "gap": 16,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "IcD8s",
+                  "name": "Spark Sheet Icon",
+                  "clip": true,
+                  "width": 200,
+                  "height": 200,
+                  "fill": "#1A2027",
+                  "cornerRadius": 44,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "tMQkg",
+                      "x": 42,
+                      "y": 48,
+                      "name": "Note Card",
+                      "width": 116,
+                      "height": 118,
+                      "fill": "#F2F5F8",
+                      "cornerRadius": 18,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 4,
+                          "id": "GUvES",
+                          "x": 18,
+                          "y": 28,
+                          "name": "Line 1",
+                          "fill": "#4F8EF7",
+                          "width": 72,
+                          "height": 8
+                        },
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 4,
+                          "id": "Ch033",
+                          "x": 18,
+                          "y": 48,
+                          "name": "Line 2",
+                          "fill": "#A8C7FF",
+                          "width": 56,
+                          "height": 8
+                        },
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 4,
+                          "id": "hhFJu",
+                          "x": 18,
+                          "y": 68,
+                          "name": "Line 3",
+                          "fill": "#CBD5E1",
+                          "width": 64,
+                          "height": 8
+                        }
+                      ]
+                    },
+                    {
+                      "type": "path",
+                      "id": "CaIQ9",
+                      "x": 128,
+                      "y": 34,
+                      "name": "Spark Refined",
+                      "geometry": "M12 0l2.8 9.2 9.2 2.8-9.2 2.8-2.8 9.2-2.8-9.2-9.2-2.8 9.2-2.8z",
+                      "viewBox": [
+                        0,
+                        0,
+                        24,
+                        24
+                      ],
+                      "fill": "#7DD3FC",
+                      "width": 40,
+                      "height": 40
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "l9ehrn",
+                      "x": 141,
+                      "y": 47,
+                      "name": "Spark Dot Refined",
+                      "fill": "#4F8EF7",
+                      "width": 14,
+                      "height": 14
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "pcw2D",
+                  "name": "Spark Sheet Label",
+                  "fill": "$ink",
+                  "content": "Spark Sheet",
+                  "fontFamily": "Geist",
+                  "fontSize": 18,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "fB08O",
+                  "name": "Spark Sheet Blurb",
+                  "fill": "$ink-muted",
+                  "textGrowth": "fixed-width",
+                  "width": 240,
+                  "content": "What's New note with a spark of change",
+                  "textAlign": "center",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Uoy1M",
+              "name": "Rising Sheet Column",
+              "width": 280,
+              "layout": "vertical",
+              "gap": 16,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "DX3JS",
+                  "name": "Rising Sheet Icon",
+                  "clip": true,
+                  "width": 200,
+                  "height": 200,
+                  "fill": "#1A2027",
+                  "cornerRadius": 44,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "YbWjV",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Scrim",
+                      "fill": "#00000066",
+                      "width": 200,
+                      "height": 200
+                    },
+                    {
+                      "type": "frame",
+                      "id": "eXM5U",
+                      "x": 28,
+                      "y": 72,
+                      "name": "Sheet",
+                      "width": 144,
+                      "height": 140,
+                      "fill": "#24303A",
+                      "cornerRadius": [
+                        28,
+                        28,
+                        0,
+                        0
+                      ],
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 3,
+                          "id": "JmepU",
+                          "x": 52,
+                          "y": 14,
+                          "name": "Handle",
+                          "fill": "#8B98A5",
+                          "width": 40,
+                          "height": 5
+                        },
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 4,
+                          "id": "d042Al",
+                          "x": 24,
+                          "y": 40,
+                          "name": "S Line 1",
+                          "fill": "#4F8EF7",
+                          "width": 88,
+                          "height": 7
+                        },
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 4,
+                          "id": "A3WfgL",
+                          "x": 24,
+                          "y": 58,
+                          "name": "S Line 2",
+                          "fill": "#8B98A5",
+                          "width": 68,
+                          "height": 7
+                        },
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 4,
+                          "id": "O5IJB",
+                          "x": 24,
+                          "y": 76,
+                          "name": "S Line 3",
+                          "fill": "#8B98A5",
+                          "width": 76,
+                          "height": 7
+                        },
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 11,
+                          "id": "sPxlZ",
+                          "x": 24,
+                          "y": 102,
+                          "name": "CTA",
+                          "fill": "#4F8EF7",
+                          "width": 96,
+                          "height": 22
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "yBIJy",
+                  "name": "Rising Sheet Label",
+                  "fill": "$ink",
+                  "content": "Rising Sheet",
+                  "fontFamily": "Geist",
+                  "fontSize": 18,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "zyPib",
+                  "name": "Rising Sheet Blurb",
+                  "fill": "$ink-muted",
+                  "textGrowth": "fixed-width",
+                  "width": 240,
+                  "content": "Bottom sheet rising into view",
+                  "textAlign": "center",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "hbqEU",
+              "name": "N Glyph Column",
+              "width": 280,
+              "layout": "vertical",
+              "gap": 16,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "YMAms",
+                  "name": "N Glyph Icon",
+                  "clip": true,
+                  "width": 200,
+                  "height": 200,
+                  "fill": "#4F8EF7",
+                  "cornerRadius": 44,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 11,
+                      "id": "xaZxI",
+                      "x": 52,
+                      "y": 48,
+                      "name": "N Left",
+                      "fill": "#F2F5F8",
+                      "width": 22,
+                      "height": 104
+                    },
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 11,
+                      "id": "q9EkF",
+                      "x": 126,
+                      "y": 48,
+                      "name": "N Right",
+                      "fill": "#F2F5F8",
+                      "width": 22,
+                      "height": 104
+                    },
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 11,
+                      "id": "U8N22U",
+                      "x": 60,
+                      "y": 72,
+                      "name": "N Diagonal",
+                      "rotation": -28,
+                      "fill": "#A8C7FF",
+                      "width": 90,
+                      "height": 22
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "faD4S",
+                  "name": "N Glyph Label",
+                  "fill": "$ink",
+                  "content": "N Glyph",
+                  "fontFamily": "Geist",
+                  "fontSize": 18,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "c8dlWQ",
+                  "name": "N Glyph Blurb",
+                  "fill": "$ink-muted",
+                  "textGrowth": "fixed-width",
+                  "width": 240,
+                  "content": "Monogram built from note lines",
+                  "textAlign": "center",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "txUSi",
+              "name": "Layered Notes Column",
+              "width": 280,
+              "layout": "vertical",
+              "gap": 16,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "uifVM",
+                  "name": "Layered Notes Icon",
+                  "clip": true,
+                  "width": 200,
+                  "height": 200,
+                  "fill": "#1A2027",
+                  "cornerRadius": 44,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 16,
+                      "id": "QeLXn",
+                      "x": 54,
+                      "y": 36,
+                      "name": "Back Note",
+                      "rotation": 8,
+                      "fill": "#2B6DE8",
+                      "width": 96,
+                      "height": 112
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ZSci9",
+                      "x": 44,
+                      "y": 48,
+                      "name": "Front Note",
+                      "width": 112,
+                      "height": 120,
+                      "fill": "#F2F5F8",
+                      "cornerRadius": 18,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 4,
+                          "id": "T5MoE",
+                          "x": 18,
+                          "y": 28,
+                          "name": "F Line 1",
+                          "fill": "#4F8EF7",
+                          "width": 64,
+                          "height": 8
+                        },
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 4,
+                          "id": "KcwwM",
+                          "x": 18,
+                          "y": 48,
+                          "name": "F Line 2",
+                          "fill": "#94A3B8",
+                          "width": 48,
+                          "height": 8
+                        },
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 4,
+                          "id": "WAITW",
+                          "x": 18,
+                          "y": 68,
+                          "name": "F Line 3",
+                          "fill": "#CBD5E1",
+                          "width": 56,
+                          "height": 8
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ww64q",
+                      "x": 132,
+                      "y": 40,
+                      "name": "Plus Badge",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#4F8EF7",
+                      "cornerRadius": 18,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 2,
+                          "id": "sz5Uo",
+                          "x": 16,
+                          "y": 8,
+                          "name": "Plus V",
+                          "fill": "#FFFFFF",
+                          "width": 4,
+                          "height": 20
+                        },
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 2,
+                          "id": "ENMX6",
+                          "x": 8,
+                          "y": 16,
+                          "name": "Plus H",
+                          "fill": "#FFFFFF",
+                          "width": 20,
+                          "height": 4
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "srlS5",
+                  "name": "Layered Notes Label",
+                  "fill": "$ink",
+                  "content": "Layered Notes",
+                  "fontFamily": "Geist",
+                  "fontSize": 18,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "Ay6MO",
+                  "name": "Layered Notes Blurb",
+                  "fill": "$ink-muted",
+                  "textGrowth": "fixed-width",
+                  "width": 240,
+                  "content": "Stacked release notes with badge",
+                  "textAlign": "center",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "x0kOO",
+      "x": 0,
+      "y": 1280,
+      "name": "Recommended Mark",
+      "clip": true,
+      "width": 1200,
+      "height": 700,
+      "fill": "#0E1216",
+      "layout": "vertical",
+      "gap": 32,
+      "padding": 64,
+      "children": [
+        {
+          "type": "text",
+          "id": "r5tK1z",
+          "name": "Rec Eyebrow",
+          "fill": "#4F8EF7",
+          "content": "RECOMMENDED",
+          "fontFamily": "Geist Mono",
+          "fontSize": 12,
+          "fontWeight": "normal",
+          "letterSpacing": 2
+        },
+        {
+          "type": "text",
+          "id": "JA3C4",
+          "name": "Rec Title",
+          "fill": "#F2F5F8",
+          "content": "Spark Sheet",
+          "fontFamily": "Geist",
+          "fontSize": 32,
+          "fontWeight": "600"
+        },
+        {
+          "type": "frame",
+          "id": "K44OK",
+          "name": "Size Row",
+          "width": "fill_container",
+          "gap": 48,
+          "alignItems": "end",
+          "children": [
+            {
+              "type": "frame",
+              "id": "G3vVy",
+              "name": "Icon 320",
+              "clip": true,
+              "width": 320,
+              "height": 320,
+              "fill": "#1A2027",
+              "cornerRadius": 70,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "qKHp0",
+                  "x": 67,
+                  "y": 77,
+                  "name": "Note",
+                  "width": 186,
+                  "height": 189,
+                  "fill": "#F2F5F8",
+                  "cornerRadius": 29,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 7,
+                      "id": "rq3od",
+                      "x": 29,
+                      "y": 45,
+                      "name": "L1",
+                      "fill": "#4F8EF7",
+                      "width": 115,
+                      "height": 13
+                    },
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 7,
+                      "id": "TIPsi",
+                      "x": 29,
+                      "y": 77,
+                      "name": "L2",
+                      "fill": "#A8C7FF",
+                      "width": 89,
+                      "height": 13
+                    },
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 7,
+                      "id": "qqS1w",
+                      "x": 29,
+                      "y": 109,
+                      "name": "L3",
+                      "fill": "#CBD5E1",
+                      "width": 102,
+                      "height": 13
+                    }
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "D5IcC",
+                  "x": 198,
+                  "y": 45,
+                  "name": "Spark",
+                  "geometry": "M12 0l2.8 9.2 9.2 2.8-9.2 2.8-2.8 9.2-2.8-9.2-9.2-2.8 9.2-2.8z",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ],
+                  "fill": "#7DD3FC",
+                  "width": 70,
+                  "height": 70
+                },
+                {
+                  "type": "ellipse",
+                  "id": "Kj2Xs",
+                  "x": 220,
+                  "y": 67,
+                  "name": "Spark Dot",
+                  "fill": "#4F8EF7",
+                  "width": 26,
+                  "height": 26
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "g28AI1",
+              "name": "Icon 160",
+              "clip": true,
+              "width": 160,
+              "height": 160,
+              "fill": "#1A2027",
+              "cornerRadius": 35,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "l0T2US",
+                  "x": 34,
+                  "y": 38,
+                  "name": "Note M",
+                  "width": 93,
+                  "height": 95,
+                  "fill": "#F2F5F8",
+                  "cornerRadius": 14,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 3,
+                      "id": "N68bUx",
+                      "x": 14,
+                      "y": 23,
+                      "name": "ML1",
+                      "fill": "#4F8EF7",
+                      "width": 58,
+                      "height": 6
+                    },
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 3,
+                      "id": "FMqDK",
+                      "x": 14,
+                      "y": 39,
+                      "name": "ML2",
+                      "fill": "#A8C7FF",
+                      "width": 45,
+                      "height": 6
+                    },
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 3,
+                      "id": "ZXFXl",
+                      "x": 14,
+                      "y": 55,
+                      "name": "ML3",
+                      "fill": "#CBD5E1",
+                      "width": 51,
+                      "height": 6
+                    }
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "ih84y",
+                  "x": 99,
+                  "y": 22,
+                  "name": "Spark M",
+                  "geometry": "M12 0l2.8 9.2 9.2 2.8-9.2 2.8-2.8 9.2-2.8-9.2-9.2-2.8 9.2-2.8z",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ],
+                  "fill": "#7DD3FC",
+                  "width": 35,
+                  "height": 35
+                },
+                {
+                  "type": "ellipse",
+                  "id": "gThKA",
+                  "x": 110,
+                  "y": 33,
+                  "name": "Spark Dot M",
+                  "fill": "#4F8EF7",
+                  "width": 13,
+                  "height": 13
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "pEcZV",
+              "name": "Icon 80",
+              "clip": true,
+              "width": 80,
+              "height": 80,
+              "fill": "#1A2027",
+              "cornerRadius": 18,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "yQCUM",
+                  "x": 17,
+                  "y": 19,
+                  "name": "Note S",
+                  "width": 46,
+                  "height": 47,
+                  "fill": "#F2F5F8",
+                  "cornerRadius": 7,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 2,
+                      "id": "RzISb",
+                      "x": 7,
+                      "y": 11,
+                      "name": "SL1",
+                      "fill": "#4F8EF7",
+                      "width": 29,
+                      "height": 4
+                    },
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 2,
+                      "id": "fnu07",
+                      "x": 7,
+                      "y": 19,
+                      "name": "SL2",
+                      "fill": "#A8C7FF",
+                      "width": 22,
+                      "height": 4
+                    },
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 2,
+                      "id": "Z9Mz7d",
+                      "x": 7,
+                      "y": 27,
+                      "name": "SL3",
+                      "fill": "#CBD5E1",
+                      "width": 25,
+                      "height": 4
+                    }
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "leYHR",
+                  "x": 50,
+                  "y": 11,
+                  "name": "Spark S",
+                  "geometry": "M12 0l2.8 9.2 9.2 2.8-9.2 2.8-2.8 9.2-2.8-9.2-9.2-2.8 9.2-2.8z",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ],
+                  "fill": "#7DD3FC",
+                  "width": 18,
+                  "height": 18
+                },
+                {
+                  "type": "ellipse",
+                  "id": "L7Hf1i",
+                  "x": 55,
+                  "y": 16,
+                  "name": "Spark Dot S",
+                  "fill": "#4F8EF7",
+                  "width": 7,
+                  "height": 7
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "wWP4X",
+              "name": "Icon Light 160",
+              "clip": true,
+              "width": 160,
+              "height": 160,
+              "fill": "#E8EEF5",
+              "cornerRadius": 35,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "eo3zU",
+                  "x": 34,
+                  "y": 38,
+                  "name": "Note L",
+                  "width": 93,
+                  "height": 95,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 14,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 3,
+                      "id": "Fvh3P",
+                      "x": 14,
+                      "y": 23,
+                      "name": "LL1",
+                      "fill": "#2B6DE8",
+                      "width": 58,
+                      "height": 6
+                    },
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 3,
+                      "id": "fIONX",
+                      "x": 14,
+                      "y": 39,
+                      "name": "LL2",
+                      "fill": "#93C5FD",
+                      "width": 45,
+                      "height": 6
+                    },
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 3,
+                      "id": "i8FJ76",
+                      "x": 14,
+                      "y": 55,
+                      "name": "LL3",
+                      "fill": "#E2E8F0",
+                      "width": 51,
+                      "height": 6
+                    }
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "Ye8Ls",
+                  "x": 99,
+                  "y": 22,
+                  "name": "Spark L",
+                  "geometry": "M12 0l2.8 9.2 9.2 2.8-9.2 2.8-2.8 9.2-2.8-9.2-9.2-2.8 9.2-2.8z",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ],
+                  "fill": "#4F8EF7",
+                  "width": 35,
+                  "height": 35
+                },
+                {
+                  "type": "ellipse",
+                  "id": "z9n2L",
+                  "x": 110,
+                  "y": 33,
+                  "name": "Spark Dot L",
+                  "fill": "#2B6DE8",
+                  "width": 13,
+                  "height": 13
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "YlboF",
+          "name": "Size Labels",
+          "fill": "#8B98A5",
+          "content": "320  ·  160  ·  80  ·  light",
+          "fontFamily": "Geist Mono",
+          "fontSize": 12,
+          "fontWeight": "normal",
+          "letterSpacing": 1
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "LecRx",
+      "x": 0,
+      "y": 2060,
+      "name": "Export Masters",
+      "clip": true,
+      "width": 1100,
+      "height": 520,
+      "fill": "#0E1216",
+      "gap": 64,
+      "padding": 48,
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "frame",
+          "id": "EEQkA",
+          "name": "App Icon Master",
+          "clip": true,
+          "width": 400,
+          "height": 400,
+          "fill": "#1A2027",
+          "cornerRadius": 88,
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "p3Sedw",
+              "x": 84,
+              "y": 96,
+              "name": "App Note",
+              "width": 232,
+              "height": 236,
+              "fill": "#F2F5F8",
+              "cornerRadius": 36,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 8,
+                  "id": "jNV2X",
+                  "x": 36,
+                  "y": 56,
+                  "name": "AL1",
+                  "fill": "#4F8EF7",
+                  "width": 144,
+                  "height": 16
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 8,
+                  "id": "zXayr",
+                  "x": 36,
+                  "y": 96,
+                  "name": "AL2",
+                  "fill": "#A8C7FF",
+                  "width": 112,
+                  "height": 16
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 8,
+                  "id": "D7UdL",
+                  "x": 36,
+                  "y": 136,
+                  "name": "AL3",
+                  "fill": "#CBD5E1",
+                  "width": 128,
+                  "height": 16
+                }
+              ]
+            },
+            {
+              "type": "path",
+              "id": "zPxc2",
+              "x": 248,
+              "y": 56,
+              "name": "App Spark",
+              "geometry": "M12 0l2.8 9.2 9.2 2.8-9.2 2.8-2.8 9.2-2.8-9.2-9.2-2.8 9.2-2.8z",
+              "viewBox": [
+                0,
+                0,
+                24,
+                24
+              ],
+              "fill": "#7DD3FC",
+              "width": 88,
+              "height": 88
+            },
+            {
+              "type": "ellipse",
+              "id": "aAH39",
+              "x": 276,
+              "y": 84,
+              "name": "App Spark Dot",
+              "fill": "#4F8EF7",
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "k4YUlb",
+          "name": "Flat Glyph Master",
+          "width": 400,
+          "height": 400,
+          "fill": "#00000000",
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "HabnT",
+              "x": 70,
+              "y": 88,
+              "name": "Glyph Note",
+              "width": 240,
+              "height": 244,
+              "fill": "#F2F5F8",
+              "cornerRadius": 38,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 8,
+                  "id": "GzP1v",
+                  "x": 38,
+                  "y": 58,
+                  "name": "GL1",
+                  "fill": "#4F8EF7",
+                  "width": 148,
+                  "height": 16
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 8,
+                  "id": "Q6Oxx",
+                  "x": 38,
+                  "y": 100,
+                  "name": "GL2",
+                  "fill": "#A8C7FF",
+                  "width": 116,
+                  "height": 16
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 8,
+                  "id": "dnmXP",
+                  "x": 38,
+                  "y": 142,
+                  "name": "GL3",
+                  "fill": "#CBD5E1",
+                  "width": 132,
+                  "height": 16
+                }
+              ]
+            },
+            {
+              "type": "path",
+              "id": "hTPZs",
+              "x": 246,
+              "y": 48,
+              "name": "Glyph Spark",
+              "geometry": "M12 0l2.8 9.2 9.2 2.8-9.2 2.8-2.8 9.2-2.8-9.2-9.2-2.8 9.2-2.8z",
+              "viewBox": [
+                0,
+                0,
+                24,
+                24
+              ],
+              "fill": "#7DD3FC",
+              "width": 96,
+              "height": 96
+            },
+            {
+              "type": "ellipse",
+              "id": "kuWoV",
+              "x": 276,
+              "y": 78,
+              "name": "Glyph Spark Dot",
+              "fill": "#4F8EF7",
+              "width": 36,
+              "height": 36
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "accent": {
+      "type": "color",
+      "value": "#4F8EF7"
+    },
+    "accent-deep": {
+      "type": "color",
+      "value": "#2B6DE8"
+    },
+    "accent-soft": {
+      "type": "color",
+      "value": "#A8C7FF"
+    },
+    "surface": {
+      "type": "color",
+      "value": "#1A2027"
+    },
+    "surface-elevated": {
+      "type": "color",
+      "value": "#24303A"
+    },
+    "ink": {
+      "type": "color",
+      "value": "#F2F5F8"
+    },
+    "ink-muted": {
+      "type": "color",
+      "value": "#8B98A5"
+    },
+    "canvas": {
+      "type": "color",
+      "value": "#0E1216"
+    },
+    "spark": {
+      "type": "color",
+      "value": "#7DD3FC"
+    },
+    "warm": {
+      "type": "color",
+      "value": "#FBBF24"
+    }
+  },
+  "fileToken": "e5e4378b-5ff3-45a1-a0ca-f891617be2cc"
+}
