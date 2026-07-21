@@ -1,5 +1,25 @@
-# Demo TestFlight app (local-only; not published with the package)
+# Demo / store / private (not part of the public package)
 /example/
+/design/
+.cursor/
+
+# App Store / Play correspondence & listing materials
+**/APP_STORE*
+**/PLAY_STORE*
+**/GOOGLE_PLAY*
+**/*-review.txt
+**/*-review.md
+**/ResolutionCenter*
+**/AppStoreConnect*
+**/store-assets/
+**/screenshots/
+**/marketing/
+*.ipa
+*.aab
+*.apk
+asc-app-id.txt
+play-app-id.txt
+play-developer-id.txt
 
 # Node
 node_modules/
@@ -18,10 +38,14 @@ web-build/
 *.p12
 *.mobileprovision
 credentials.json
-asc-app-id.txt
+**/credentials/
+**/AuthKey_*.p8
+*-service-account*.json
+tv-timecard-*.json
 
 # OS / editor
 .DS_Store
 *.swp
 .idea/
 .vscode/
+*.pen
