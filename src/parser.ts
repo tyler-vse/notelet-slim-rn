@@ -1,9 +1,7 @@
 import type { NoteletSlimSection } from './types';
+import { inferRowSymbol } from './row-symbols';
 
-export const SECTION_SYMBOLS: Record<string, string> = {
-  NEW: 'sparkles',
-  CHANGES: 'arrow.triangle.2.circlepath',
-};
+export { SECTION_SYMBOLS } from './row-symbols';
 
 /** Parse App Store / Play "What's New" text into structured sections. */
 export function parseStoreReleaseNotes(text: string): NoteletSlimSection[] {
@@ -47,7 +45,7 @@ export function parseStoreReleaseNotes(text: string): NoteletSlimSection[] {
     }
 
     currentSection.rows.push({
-      symbolSystemName: SECTION_SYMBOLS[currentSection.title] ?? 'circle.fill',
+      symbolSystemName: inferRowSymbol(title, description, currentSection.title),
       title,
       ...(description ? { description } : {}),
     });

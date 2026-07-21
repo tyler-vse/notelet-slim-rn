@@ -1,6 +1,8 @@
 export { NoteletSlimSheet } from './NoteletSlimSheet';
 export type { NoteletSlimSheetProps } from './NoteletSlimSheet';
 export { parseStoreReleaseNotes, SECTION_SYMBOLS } from './parser';
+export { inferRowSymbol, ROW_SYMBOL_RULES } from './row-symbols';
+export type { RowSymbolRule } from './row-symbols';
 export { resolveNotes } from './resolve';
 export type { ResolveNotesParams } from './resolve';
 export {

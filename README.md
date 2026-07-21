@@ -59,6 +59,8 @@ function AppNoteletHost({ children }: { children: React.ReactNode }) {
 }
 ```
 
+Row icons are SF Symbols. The parser picks a symbol from each bullet’s title/description via a curated keyword map (contacts, PDF, sync, bug fixes, and so on), falling back to `sparkles` for NEW and `arrow.triangle.2.circlepath` for CHANGES. You can still set `symbolSystemName` on a manifest row to override.
+
 ## TestFlight
 
 Apple's TestFlight **What to Test** banner is shown by the TestFlight app before launch — this sheet does not replace it. Auto-present runs after your app is ready (use `autoPresentReady` + `presentationDelayMs` so it appears after splash and other startup UI).
