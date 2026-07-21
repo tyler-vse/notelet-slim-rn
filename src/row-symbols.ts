@@ -38,7 +38,7 @@ export const ROW_SYMBOL_RULES: RowSymbolRule[] = [
 
   // Time / schedule
   { match: ['calendar', 'schedule', 'shoot'], symbol: 'calendar' },
-  { match: ['timecard', 'timesheet', 'punch', 'meal', 'lunch', 'break-break'], symbol: 'clock' },
+  { match: ['timecard', 'timesheet', 'punch', 'meal', 'lunch', 'meal-break'], symbol: 'clock' },
   { match: ['widget', 'live activit'], symbol: 'rectangle.on.rectangle' },
   { match: ['notification', 'push notification', 'push '], symbol: 'bell.badge' },
 

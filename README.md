@@ -7,7 +7,7 @@ Built by [SetSync Central](https://setsynccentral.com); dogfooded in SetSync Cen
 ## Install from GitHub
 
 ```bash
-npm install github:tyler-vse/notelet-slim-rn#v0.1.1
+npm install github:tyler-vse/notelet-slim-rn#v0.1.2
 ```
 
 Peer dependencies: `expo-application`, `expo-localization`, `expo-symbols` (optional on Android), `@react-native-async-storage/async-storage`, `react`, `react-native`.
