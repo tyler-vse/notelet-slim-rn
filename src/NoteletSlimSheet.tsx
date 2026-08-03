@@ -1,6 +1,9 @@
-import React from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Dimensions,
   Modal,
+  NativeScrollEvent,
+  NativeSyntheticEvent,
   Platform,
   Pressable,
   ScrollView,
@@ -9,6 +12,9 @@ import {
   View,
 } from 'react-native';
 
+import { displayTitleForSection } from './page-titles';
+import { requestAppReview } from './request-review';
+import { storeDisplayName } from './store-links';
 import type { NoteletSlimConfiguration, NoteletSlimSection, NoteletSlimTheme } from './types';
 import { DEFAULT_CONFIGURATION, DEFAULT_THEME } from './types';
 
@@ -29,17 +35,33 @@ if (Platform.OS === 'ios') {
   }
 }
 
-function RowIcon({ name, color }: { name: string; color: string }) {
+function RowIcon({ name, color, size = 22 }: { name: string; color: string; size?: number }) {
   if (SymbolView) {
     return (
       <View style={styles.iconWrap}>
-        <SymbolView name={name as never} size={22} tintColor={color} />
+        <SymbolView name={name as never} size={size} tintColor={color} />
       </View>
     );
   }
 
   return <View style={[styles.iconFallback, { backgroundColor: color }]} />;
 }
+
+type ContentPage = {
+  kind: 'content';
+  key: string;
+  title: string;
+  section: NoteletSlimSection;
+};
+
+type ReviewPage = {
+  kind: 'review';
+  key: 'review';
+  title: string;
+  description: string;
+};
+
+type SheetPage = ContentPage | ReviewPage;
 
 export type NoteletSlimSheetProps = {
   visible: boolean;
@@ -61,9 +83,108 @@ export function NoteletSlimSheet({
   const theme = { ...DEFAULT_THEME, ...themeOverride };
   const config = { ...DEFAULT_CONFIGURATION, ...configuration };
 
-  if (!visible || sections.length === 0) {
+  const contentSections = useMemo(
+    () => sections.filter((section) => section.rows.length > 0),
+    [sections]
+  );
+
+  const pages = useMemo<SheetPage[]>(() => {
+    if (contentSections.length === 0) return [];
+
+    const contentPages: ContentPage[] = contentSections.map((section, index) => ({
+      kind: 'content',
+      key: `content-${index}-${section.title}`,
+      title: displayTitleForSection(section.title),
+      section,
+    }));
+
+    const store = storeDisplayName(Platform.OS);
+    const description = config.reviewPageDescription.includes('{store}')
+      ? config.reviewPageDescription.replace(/\{store\}/g, store)
+      : config.reviewPageDescription;
+
+    return [
+      ...contentPages,
+      {
+        kind: 'review',
+        key: 'review',
+        title: config.reviewPageTitle,
+        description,
+      },
+    ];
+  }, [config.reviewPageDescription, config.reviewPageTitle, contentSections]);
+
+  const [pageIndex, setPageIndex] = useState(0);
+  const [pageWidth, setPageWidth] = useState(
+    () => Math.max(0, Dimensions.get('window').width - 40)
+  );
+  const [reviewBusy, setReviewBusy] = useState(false);
+  const pagerRef = useRef<ScrollView>(null);
+
+  useEffect(() => {
+    if (visible) {
+      setPageIndex(0);
+      setReviewBusy(false);
+      if (pageWidth > 0) {
+        pagerRef.current?.scrollTo({ x: 0, animated: false });
+      }
+    }
+  }, [visible, pageWidth]);
+
+  const goToPage = useCallback(
+    (index: number) => {
+      const next = Math.max(0, Math.min(index, pages.length - 1));
+      setPageIndex(next);
+      if (pageWidth > 0) {
+        pagerRef.current?.scrollTo({ x: next * pageWidth, animated: true });
+      }
+    },
+    [pageWidth, pages.length]
+  );
+
+  const onMomentumScrollEnd = useCallback(
+    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+      if (pageWidth <= 0) return;
+      const next = Math.round(event.nativeEvent.contentOffset.x / pageWidth);
+      setPageIndex(Math.max(0, Math.min(next, pages.length - 1)));
+    },
+    [pageWidth, pages.length]
+  );
+
+  const handlePrimary = useCallback(async () => {
+    const isLast = pageIndex >= pages.length - 1;
+    if (!isLast) {
+      goToPage(pageIndex + 1);
+      return;
+    }
+
+    if (reviewBusy) return;
+    setReviewBusy(true);
+    try {
+      await requestAppReview({
+        iosAppStoreId: configuration?.iosAppStoreId,
+        androidPackageName: configuration?.androidPackageName,
+      });
+    } finally {
+      setReviewBusy(false);
+      onDismiss();
+    }
+  }, [
+    configuration?.androidPackageName,
+    configuration?.iosAppStoreId,
+    goToPage,
+    onDismiss,
+    pageIndex,
+    pages.length,
+    reviewBusy,
+  ]);
+
+  if (!visible || pages.length === 0) {
     return null;
   }
+
+  const isLastPage = pageIndex >= pages.length - 1;
+  const primaryLabel = isLastPage ? config.reviewButtonLabel : config.nextButtonLabel;
 
   return (
     <Modal
@@ -81,49 +202,132 @@ export function NoteletSlimSheet({
           accessibilityLabel="Dismiss"
         />
         <View style={[styles.sheet, { backgroundColor: theme.surface }]}>
-          <View style={styles.header}>
-            <Text style={[styles.title, { color: theme.text }]}>{config.title}</Text>
-            {config.showVersionSubtitle && appVersion ? (
-              <Text style={[styles.subtitle, { color: theme.textMuted }]}>Version {appVersion}</Text>
-            ) : null}
+          <View
+            style={styles.pagerHost}
+            onLayout={(event) => {
+              const width = event.nativeEvent.layout.width;
+              if (width > 0 && width !== pageWidth) {
+                setPageWidth(width);
+              }
+            }}>
+            <ScrollView
+              ref={pagerRef}
+              horizontal
+              pagingEnabled
+              nestedScrollEnabled
+              showsHorizontalScrollIndicator={false}
+              bounces={false}
+              onMomentumScrollEnd={onMomentumScrollEnd}
+              style={styles.pager}
+              contentContainerStyle={styles.pagerContent}>
+              {pages.map((item, index) => (
+                <View key={item.key} style={[styles.page, { width: pageWidth || undefined }]}>
+                  {item.kind === 'review' ? (
+                    <>
+                      <View style={styles.header}>
+                        <Text style={[styles.title, { color: theme.text }]}>{item.title}</Text>
+                      </View>
+                      <ScrollView
+                        style={styles.pageScroll}
+                        contentContainerStyle={styles.reviewContent}
+                        showsVerticalScrollIndicator={false}
+                        bounces={false}
+                        nestedScrollEnabled>
+                        <RowIcon name="star" color={theme.accent} size={36} />
+                        <Text style={[styles.reviewDescription, { color: theme.textMuted }]}>
+                          {item.description}
+                        </Text>
+                      </ScrollView>
+                    </>
+                  ) : (
+                    <>
+                      <View style={styles.header}>
+                        <Text style={[styles.title, { color: theme.text }]}>{item.title}</Text>
+                        {config.showVersionSubtitle && appVersion && index === 0 ? (
+                          <Text style={[styles.subtitle, { color: theme.textMuted }]}>
+                            Version {appVersion}
+                          </Text>
+                        ) : null}
+                      </View>
+                      <ScrollView
+                        style={styles.pageScroll}
+                        contentContainerStyle={styles.scrollContent}
+                        showsVerticalScrollIndicator={false}
+                        bounces={false}
+                        nestedScrollEnabled>
+                        {item.section.rows.map((row, rowIndex) => (
+                          <View
+                            key={`${item.key}-${rowIndex}`}
+                            style={[
+                              styles.row,
+                              { borderBottomColor: theme.border ?? theme.textMuted },
+                            ]}>
+                            <RowIcon name={row.symbolSystemName} color={theme.accent} />
+                            <View style={styles.rowBody}>
+                              <Text style={[styles.rowTitle, { color: theme.text }]}>
+                                {row.title}
+                              </Text>
+                              {row.description ? (
+                                <Text style={[styles.rowDescription, { color: theme.textMuted }]}>
+                                  {row.description}
+                                </Text>
+                              ) : null}
+                            </View>
+                          </View>
+                        ))}
+                      </ScrollView>
+                    </>
+                  )}
+                </View>
+              ))}
+            </ScrollView>
           </View>
 
-          <ScrollView
-            style={styles.scroll}
-            contentContainerStyle={styles.scrollContent}
-            showsVerticalScrollIndicator={false}
-            bounces={false}>
-            {sections.map((section) => (
-              <View key={section.title} style={styles.section}>
-                <Text style={[styles.sectionTitle, { color: theme.textMuted }]}>{section.title}</Text>
-                {section.rows.map((row, index) => (
+          <View style={styles.footer}>
+            {pages.length > 1 ? (
+              <View
+                style={styles.dots}
+                accessibilityRole="text"
+                accessibilityLabel={`Page ${pageIndex + 1} of ${pages.length}`}>
+                {pages.map((page, index) => (
                   <View
-                    key={`${section.title}-${index}`}
-                    style={[styles.row, { borderBottomColor: theme.border ?? theme.textMuted }]}>
-                    <RowIcon name={row.symbolSystemName} color={theme.accent} />
-                    <View style={styles.rowBody}>
-                      <Text style={[styles.rowTitle, { color: theme.text }]}>{row.title}</Text>
-                      {row.description ? (
-                        <Text style={[styles.rowDescription, { color: theme.textMuted }]}>
-                          {row.description}
-                        </Text>
-                      ) : null}
-                    </View>
-                  </View>
+                    key={page.key}
+                    style={[
+                      styles.dot,
+                      {
+                        backgroundColor: theme.text,
+                        opacity: index === pageIndex ? 0.35 : 0.15,
+                        width: index === pageIndex ? 14 : 7,
+                      },
+                    ]}
+                  />
                 ))}
               </View>
-            ))}
-          </ScrollView>
+            ) : null}
 
-          <Pressable
-            style={[styles.doneButton, { backgroundColor: theme.accent }]}
-            onPress={onDismiss}
-            accessibilityRole="button"
-            accessibilityLabel={config.doneButtonLabel}>
-            <Text style={[styles.doneButtonText, { color: theme.onAccent }]}>
-              {config.doneButtonLabel}
-            </Text>
-          </Pressable>
+            <Pressable
+              style={[styles.doneButton, { backgroundColor: theme.accent }]}
+              onPress={() => {
+                void handlePrimary();
+              }}
+              disabled={reviewBusy}
+              accessibilityRole="button"
+              accessibilityLabel={primaryLabel}>
+              <Text style={[styles.doneButtonText, { color: theme.onAccent }]}>{primaryLabel}</Text>
+            </Pressable>
+
+            {isLastPage ? (
+              <Pressable
+                style={styles.secondaryButton}
+                onPress={onDismiss}
+                accessibilityRole="button"
+                accessibilityLabel={config.doneButtonLabel}>
+                <Text style={[styles.secondaryButtonText, { color: theme.textMuted }]}>
+                  {config.doneButtonLabel}
+                </Text>
+              </Pressable>
+            ) : null}
+          </View>
         </View>
       </View>
     </Modal>
@@ -147,9 +351,25 @@ const styles = StyleSheet.create({
     paddingBottom: Platform.OS === 'ios' ? 34 : 24,
     maxHeight: '90%',
   },
+  pagerHost: {
+    flexGrow: 0,
+    flexShrink: 1,
+    minHeight: 220,
+  },
+  pager: {
+    flexGrow: 0,
+  },
+  pagerContent: {
+    alignItems: 'flex-start',
+  },
+  page: {
+    flexGrow: 0,
+    flexShrink: 1,
+  },
   header: {
     marginBottom: 16,
     gap: 4,
+    paddingRight: 4,
   },
   title: {
     fontSize: 28,
@@ -160,22 +380,23 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
   },
-  scroll: {
+  pageScroll: {
     flexGrow: 0,
     flexShrink: 1,
+    maxHeight: 360,
   },
   scrollContent: {
-    paddingBottom: 16,
-    gap: 20,
+    paddingBottom: 8,
   },
-  section: {
-    gap: 4,
+  reviewContent: {
+    paddingBottom: 8,
+    paddingTop: 8,
+    gap: 16,
+    alignItems: 'flex-start',
   },
-  sectionTitle: {
-    fontSize: 12,
-    fontWeight: '700',
-    letterSpacing: 0.6,
-    marginBottom: 4,
+  reviewDescription: {
+    fontSize: 16,
+    lineHeight: 24,
   },
   row: {
     flexDirection: 'row',
@@ -211,8 +432,23 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
   },
-  doneButton: {
+  footer: {
     marginTop: 12,
+    gap: 10,
+  },
+  dots: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 6,
+    paddingTop: 4,
+    paddingBottom: 2,
+  },
+  dot: {
+    height: 7,
+    borderRadius: 4,
+  },
+  doneButton: {
     borderRadius: 14,
     paddingVertical: 16,
     alignItems: 'center',
@@ -220,5 +456,13 @@ const styles = StyleSheet.create({
   doneButtonText: {
     fontSize: 17,
     fontWeight: '700',
+  },
+  secondaryButton: {
+    paddingVertical: 8,
+    alignItems: 'center',
+  },
+  secondaryButtonText: {
+    fontSize: 15,
+    fontWeight: '600',
   },
 });

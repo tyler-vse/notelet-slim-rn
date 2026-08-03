@@ -34,8 +34,22 @@ export type NoteletSlimTheme = {
 };
 
 export type NoteletSlimConfiguration = {
+  /** @deprecated Page titles come from each section; kept for backwards compatibility. */
   title?: string;
+  /** Secondary dismiss label on the review page (e.g. "Not now"). */
   doneButtonLabel?: string;
+  /** Primary CTA on intermediate pages. */
+  nextButtonLabel?: string;
+  /** Primary CTA on the review page. */
+  reviewButtonLabel?: string;
+  /** Review page headline. */
+  reviewPageTitle?: string;
+  /** Review page body copy. Platform store name is substituted via `{store}` when present. */
+  reviewPageDescription?: string;
+  /** App Store numeric ID — used when in-app review is unavailable on iOS. */
+  iosAppStoreId?: string;
+  /** Play Store package name — used when in-app review is unavailable on Android. */
+  androidPackageName?: string;
   showVersionSubtitle?: boolean;
   storageKeyPrefix?: string;
   /** When true, skip auto-present on first install (last seen unset). */
@@ -63,6 +77,10 @@ export const DEFAULT_CONFIGURATION: Required<
     NoteletSlimConfiguration,
     | 'title'
     | 'doneButtonLabel'
+    | 'nextButtonLabel'
+    | 'reviewButtonLabel'
+    | 'reviewPageTitle'
+    | 'reviewPageDescription'
     | 'showVersionSubtitle'
     | 'storageKeyPrefix'
     | 'upgradeOnly'
@@ -71,7 +89,12 @@ export const DEFAULT_CONFIGURATION: Required<
   >
 > = {
   title: "What's New",
-  doneButtonLabel: 'Done',
+  doneButtonLabel: 'Not now',
+  nextButtonLabel: 'Next',
+  reviewButtonLabel: 'Rate the app',
+  reviewPageTitle: 'Thanks for updating',
+  reviewPageDescription:
+    "We keep shipping fixes and improvements. If the app's been useful, a short {store} review helps a lot.",
   showVersionSubtitle: true,
   storageKeyPrefix: '@notelet-slim-rn',
   upgradeOnly: true,

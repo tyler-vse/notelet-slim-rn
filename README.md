@@ -7,14 +7,22 @@ Built by [SetSync Central](https://setsynccentral.com); dogfooded in SetSync Cen
 ## Install from GitHub
 
 ```bash
-npm install github:tyler-vse/notelet-slim-rn#v0.1.2
+npm install github:tyler-vse/notelet-slim-rn#v0.2.0
 ```
 
-Peer dependencies: `expo-application`, `expo-localization`, `expo-symbols` (optional on Android), `@react-native-async-storage/async-storage`, `react`, `react-native`.
+Peer dependencies: `expo-application`, `expo-localization`, `expo-symbols` (optional on Android), `expo-store-review` (optional; powers the review nudge), `@react-native-async-storage/async-storage`, `react`, `react-native`.
 
 ## Presentation
 
-The sheet is a **transparent overlay** with a single content-height bottom card (not an iOS `pageSheet`). Theme `background` is the dimmed scrim; `surface` is the card. Use `onAccent` for CTA label color when `accent` is a light button fill (e.g. white).
+The sheet is a **transparent overlay** with a content-height bottom card (not an iOS `pageSheet`). Theme `background` is the dimmed scrim; `surface` is the card. Use `onAccent` for CTA label color when `accent` is a light button fill (e.g. white).
+
+Release notes are shown as **horizontal pages**, matching the Swift Notelet flow:
+
+1. Each store section becomes a page — `NEW` → **What's New**, `CHANGES` → **Improvements**
+2. Capsule page dots + **Next** until the last page
+3. The last page is always a soft **review nudge** (App Store / Google Play)
+
+On **Rate the app**, the sheet prefers the native in-app review API (`expo-store-review`). If that isn't available and you pass `iosAppStoreId` / `androidPackageName`, it opens the public store listing instead, then dismisses. **Not now** (or the scrim) dismisses without prompting.
 
 ## Usage
 
@@ -26,15 +34,19 @@ The sheet is a **transparent overlay** with a single content-height bottom card 
 import { NoteletSlimSheet, useNoteletSlim } from 'notelet-slim-rn';
 import { releaseNotesManifest } from './release-notes/generated/manifest';
 
+const noteletConfig = {
+  upgradeOnly: true,
+  presentationDelayMs: 1200, // after splash / startup gates
+  storageKeyPrefix: '@notelet-slim-rn/my-app',
+  iosAppStoreId: '1234567890',
+  androidPackageName: 'com.example.app',
+};
+
 function AppNoteletHost({ children }: { children: React.ReactNode }) {
   const { visible, sections, appVersion, dismiss } = useNoteletSlim({
     manifest: releaseNotesManifest,
     version: 'current',
-    configuration: {
-      upgradeOnly: true,
-      presentationDelayMs: 1200, // after splash / startup gates
-      storageKeyPrefix: '@notelet-slim-rn/my-app',
-    },
+    configuration: noteletConfig,
   });
 
   return (
@@ -44,6 +56,7 @@ function AppNoteletHost({ children }: { children: React.ReactNode }) {
         visible={visible}
         sections={sections}
         appVersion={appVersion}
+        configuration={noteletConfig}
         theme={{
           background: '#000000', // scrim
           surface: '#1a2027',
@@ -59,7 +72,23 @@ function AppNoteletHost({ children }: { children: React.ReactNode }) {
 }
 ```
 
+Pass the same `configuration` to the hook (auto-present / storage) and the sheet (review labels + store IDs).
+
 Row icons are SF Symbols. The parser picks a symbol from each bullet’s title/description via a curated keyword map (contacts, PDF, sync, bug fixes, and so on), falling back to `sparkles` for NEW and `arrow.triangle.2.circlepath` for CHANGES. You can still set `symbolSystemName` on a manifest row to override.
+
+### Review page copy
+
+Defaults (overridable via `configuration`):
+
+| Key | Default |
+| --- | --- |
+| `reviewPageTitle` | Thanks for updating |
+| `reviewPageDescription` | We keep shipping fixes and improvements. If the app's been useful, a short `{store}` review helps a lot. |
+| `reviewButtonLabel` | Rate the app |
+| `nextButtonLabel` | Next |
+| `doneButtonLabel` | Not now |
+
+`{store}` becomes `App Store` or `Google Play` by platform.
 
 ## TestFlight
 
