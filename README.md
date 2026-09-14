@@ -7,7 +7,7 @@ Built by [SetSync Central](https://setsynccentral.com); dogfooded in SetSync Cen
 ## Install from GitHub
 
 ```bash
-npm install github:tyler-vse/notelet-slim-rn#v0.2.0
+npm install github:tyler-vse/notelet-slim-rn#v0.2.1
 ```
 
 Peer dependencies: `expo-application`, `expo-localization`, `expo-symbols` (optional on Android), `expo-store-review` (optional; powers the review nudge), `@react-native-async-storage/async-storage`, `react`, `react-native`.
@@ -20,7 +20,7 @@ Release notes are shown as **horizontal pages**, matching the Swift Notelet flow
 
 1. Each store section becomes a page — `NEW` → **What's New**, `CHANGES` → **Improvements**
 2. Capsule page dots + **Next** until the last page
-3. The last page is always a soft **review nudge** (App Store / Google Play)
+3. The last page is always a soft **review nudge** (five stars + App Store / Google Play)
 
 On **Rate the app**, the sheet prefers the native in-app review API (`expo-store-review`). If that isn't available and you pass `iosAppStoreId` / `androidPackageName`, it opens the public store listing instead, then dismisses. **Not now** (or the scrim) dismisses without prompting.
 

@@ -47,6 +47,23 @@ function RowIcon({ name, color, size = 22 }: { name: string; color: string; size
   return <View style={[styles.iconFallback, { backgroundColor: color }]} />;
 }
 
+/** Five filled stars so the review page reads as a 5-star ask, not a single-star glyph. */
+function ReviewStars({ color }: { color: string }) {
+  return (
+    <View style={styles.reviewStars} accessibilityRole="image" accessibilityLabel="Five stars">
+      {SymbolView
+        ? [0, 1, 2, 3, 4].map((i) => (
+            <SymbolView key={i} name={'star.fill' as never} size={28} tintColor={color} />
+          ))
+        : [0, 1, 2, 3, 4].map((i) => (
+            <Text key={i} style={[styles.reviewStarFallback, { color }]}>
+              ★
+            </Text>
+          ))}
+    </View>
+  );
+}
+
 type ContentPage = {
   kind: 'content';
   key: string;
@@ -233,7 +250,7 @@ export function NoteletSlimSheet({
                         showsVerticalScrollIndicator={false}
                         bounces={false}
                         nestedScrollEnabled>
-                        <RowIcon name="star" color={theme.accent} size={36} />
+                        <ReviewStars color={theme.accent} />
                         <Text style={[styles.reviewDescription, { color: theme.textMuted }]}>
                           {item.description}
                         </Text>
@@ -393,6 +410,15 @@ const styles = StyleSheet.create({
     paddingTop: 8,
     gap: 16,
     alignItems: 'flex-start',
+  },
+  reviewStars: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  reviewStarFallback: {
+    fontSize: 28,
+    lineHeight: 32,
   },
   reviewDescription: {
     fontSize: 16,
