@@ -1,16 +1,13 @@
 import { Linking, Platform } from 'react-native';
 
+import { resolveReviewAction, type StoreReviewModule } from './review-flow';
 import { storeListingUrlForPlatform, type StoreLinkOptions } from './store-links';
 
 export type RequestReviewOptions = StoreLinkOptions;
 
 export { storeDisplayName, storeListingUrlForPlatform } from './store-links';
-
-type StoreReviewModule = {
-  isAvailableAsync?: () => Promise<boolean>;
-  hasAction?: () => Promise<boolean>;
-  requestReview?: () => Promise<void>;
-};
+export { resolveReviewAction } from './review-flow';
+export type { ReviewAction, StoreReviewModule } from './review-flow';
 
 function loadStoreReview(): StoreReviewModule | null {
   try {
@@ -27,24 +24,12 @@ export function storeListingUrl(options: RequestReviewOptions): string | null {
 }
 
 /**
- * Soft review nudge: prefer the native in-app review API, then fall back to the
- * public store listing when IDs are configured. Never throws.
+ * Soft review nudge: native in-app review when the system will show it,
+ * otherwise the write-review listing. Never throws.
  */
 export async function requestAppReview(options: RequestReviewOptions = {}): Promise<void> {
-  const storeReview = loadStoreReview();
-
-  if (storeReview?.requestReview) {
-    try {
-      const available =
-        (await storeReview.isAvailableAsync?.()) ?? (await storeReview.hasAction?.()) ?? true;
-      if (available) {
-        await storeReview.requestReview();
-        return;
-      }
-    } catch {
-      // Fall through to store URL.
-    }
-  }
+  const action = await resolveReviewAction(loadStoreReview(), Platform.OS);
+  if (action === 'native') return;
 
   const url = storeListingUrl(options);
   if (!url) return;

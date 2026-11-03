@@ -47,10 +47,26 @@ function RowIcon({ name, color, size = 22 }: { name: string; color: string; size
   return <View style={[styles.iconFallback, { backgroundColor: color }]} />;
 }
 
-/** Five filled stars so the review page reads as a 5-star ask, not a single-star glyph. */
-function ReviewStars({ color }: { color: string }) {
+/** Five filled stars. Tapping them starts the same rating flow as the primary button. */
+function ReviewStars({
+  color,
+  onPress,
+  disabled,
+  label,
+}: {
+  color: string;
+  onPress: () => void;
+  disabled: boolean;
+  label: string;
+}) {
   return (
-    <View style={styles.reviewStars} accessibilityRole="image" accessibilityLabel="Five stars">
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      hitSlop={8}
+      style={({ pressed }) => [styles.reviewStars, { opacity: pressed || disabled ? 0.6 : 1 }]}>
       {SymbolView
         ? [0, 1, 2, 3, 4].map((i) => (
             <SymbolView key={i} name={'star.fill' as never} size={28} tintColor={color} />
@@ -60,7 +76,7 @@ function ReviewStars({ color }: { color: string }) {
               ★
             </Text>
           ))}
-    </View>
+    </Pressable>
   );
 }
 
@@ -168,13 +184,7 @@ export function NoteletSlimSheet({
     [pageWidth, pages.length]
   );
 
-  const handlePrimary = useCallback(async () => {
-    const isLast = pageIndex >= pages.length - 1;
-    if (!isLast) {
-      goToPage(pageIndex + 1);
-      return;
-    }
-
+  const startReview = useCallback(async () => {
     if (reviewBusy) return;
     setReviewBusy(true);
     try {
@@ -189,12 +199,18 @@ export function NoteletSlimSheet({
   }, [
     configuration?.androidPackageName,
     configuration?.iosAppStoreId,
-    goToPage,
     onDismiss,
-    pageIndex,
-    pages.length,
     reviewBusy,
   ]);
+
+  const handlePrimary = useCallback(async () => {
+    const isLast = pageIndex >= pages.length - 1;
+    if (!isLast) {
+      goToPage(pageIndex + 1);
+      return;
+    }
+    await startReview();
+  }, [goToPage, pageIndex, pages.length, startReview]);
 
   if (!visible || pages.length === 0) {
     return null;
@@ -250,7 +266,14 @@ export function NoteletSlimSheet({
                         showsVerticalScrollIndicator={false}
                         bounces={false}
                         nestedScrollEnabled>
-                        <ReviewStars color={theme.accent} />
+                        <ReviewStars
+                          color={theme.accent}
+                          label={config.reviewButtonLabel}
+                          disabled={reviewBusy}
+                          onPress={() => {
+                            void startReview();
+                          }}
+                        />
                         <Text style={[styles.reviewDescription, { color: theme.textMuted }]}>
                           {item.description}
                         </Text>
