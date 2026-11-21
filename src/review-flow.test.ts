@@ -17,7 +17,7 @@ describe('resolveReviewAction', () => {
     assert.equal(calls, 0);
   });
 
-  it('opens the store when iOS requestReview resolves without confirming a sheet', async () => {
+  it('keeps the native prompt when iOS requestReview resolves void', async () => {
     const action = await resolveReviewAction(
       {
         isAvailableAsync: async () => true,
@@ -25,7 +25,7 @@ describe('resolveReviewAction', () => {
       },
       'ios'
     );
-    assert.equal(action, 'store');
+    assert.equal(action, 'native');
   });
 
   it('opens the store when requestReview reports that no sheet appeared', async () => {

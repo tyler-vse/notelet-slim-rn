@@ -24,7 +24,7 @@ export function storeListingUrl(options: RequestReviewOptions): string | null {
 }
 
 /**
- * Soft review nudge: native in-app review when the system will show it,
+ * Soft review nudge: native in-app review when the API is available,
  * otherwise the write-review listing. Never throws.
  */
 export async function requestAppReview(options: RequestReviewOptions = {}): Promise<void> {

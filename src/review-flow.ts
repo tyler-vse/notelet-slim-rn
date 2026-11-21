@@ -6,19 +6,18 @@ export type StoreReviewModule = {
 export type ReviewAction = 'native' | 'store';
 
 /**
- * Prefer the in-app star prompt. Open the write-review page when that prompt
- * does not appear.
+ * Prefer the in-app star prompt. Open the write-review page only when that
+ * API cannot run.
  *
- * `isAvailableAsync` is false on TestFlight. `requestReview` also resolves
- * when iOS shows nothing (quota, or a TestFlight build the receipt check
- * missed). A void resolve on iOS is that case, so the write-review URL still
- * opens. Android's Play flow resolves after the sheet, and only an explicit
- * `false` or a throw falls through there. `true` means the module confirmed
- * the sheet.
+ * `expo-store-review`'s `requestReview()` is `Promise<void>` even when the
+ * system sheet appears, so a void resolve stays in-app. `isAvailableAsync`
+ * is false on TestFlight. An explicit `false` or a throw falls through to
+ * the store listing. The platform argument is kept for callers; both
+ * platforms share this rule.
  */
 export async function resolveReviewAction(
   storeReview: StoreReviewModule | null,
-  platform = 'ios'
+  _platform = 'ios'
 ): Promise<ReviewAction> {
   if (!storeReview?.isAvailableAsync || !storeReview.requestReview) return 'store';
 
@@ -26,8 +25,7 @@ export async function resolveReviewAction(
     const available = await storeReview.isAvailableAsync();
     if (available !== true) return 'store';
     const presented = await storeReview.requestReview();
-    if (presented === true) return 'native';
-    if (presented === false || platform === 'ios') return 'store';
+    if (presented === false) return 'store';
     return 'native';
   } catch {
     return 'store';
