@@ -7,7 +7,7 @@ Built by [SetSync Central](https://setsynccentral.com); dogfooded in SetSync Cen
 ## Install from GitHub
 
 ```bash
-npm install github:tyler-vse/notelet-slim-rn#v0.2.3
+npm install github:tyler-vse/notelet-slim-rn#v0.2.4
 ```
 
 Peer dependencies: `expo-application`, `expo-localization`, `expo-symbols` (optional on Android), `expo-store-review` (optional; powers the review nudge), `@react-native-async-storage/async-storage`, `react`, `react-native`.
@@ -22,7 +22,7 @@ Release notes are shown as **horizontal pages**, matching the Swift Notelet flow
 2. Capsule page dots + **Next** until the last page
 3. The last page is always a soft **review nudge** (five stars + App Store / Google Play)
 
-The five stars and **Rate the app** start the same flow. When `expo-store-review` is available, both call `requestReview()` and stay in the app. That call returns void even when the system rating sheet appears, and Apple may still decline to show it. The write-review page opens only when the API is missing, unavailable (TestFlight), or throws. Pass `iosAppStoreId` / `androidPackageName` for that fallback. **Not now** (or the scrim) dismisses without prompting.
+The five stars and **Rate the app** start the same flow. When `expo-store-review` is available, both call `requestReview()` and stay in the app. That call returns void even when the system rating sheet appears, and Apple may still decline to show it. The write-review page opens only when the API is missing, unavailable (TestFlight), or throws. Pass `iosAppStoreId` / `androidPackageName` for that fallback. **Not now** (or the scrim) dismisses without prompting. The sheet keeps one height across pages (tallest page + reserved **Not now** row) so paging does not jump.
 
 ## Usage
 

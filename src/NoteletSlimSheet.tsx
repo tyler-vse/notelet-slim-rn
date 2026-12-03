@@ -151,6 +151,7 @@ export function NoteletSlimSheet({
   const [pageWidth, setPageWidth] = useState(
     () => Math.max(0, Dimensions.get('window').width - 40)
   );
+  const [pageHeights, setPageHeights] = useState<Record<string, number>>({});
   const [reviewBusy, setReviewBusy] = useState(false);
   const pagerRef = useRef<ScrollView>(null);
 
@@ -158,11 +159,23 @@ export function NoteletSlimSheet({
     if (visible) {
       setPageIndex(0);
       setReviewBusy(false);
+      setPageHeights({});
       if (pageWidth > 0) {
         pagerRef.current?.scrollTo({ x: 0, animated: false });
       }
     }
   }, [visible, pageWidth]);
+
+  const pagerHeight = useMemo(() => {
+    const heights = Object.values(pageHeights);
+    if (heights.length === 0) return undefined;
+    return Math.max(220, ...heights);
+  }, [pageHeights]);
+
+  const recordPageHeight = useCallback((key: string, height: number) => {
+    if (height <= 0) return;
+    setPageHeights((prev) => (prev[key] === height ? prev : { ...prev, [key]: height }));
+  }, []);
 
   const goToPage = useCallback(
     (index: number) => {
@@ -236,7 +249,7 @@ export function NoteletSlimSheet({
         />
         <View style={[styles.sheet, { backgroundColor: theme.surface }]}>
           <View
-            style={styles.pagerHost}
+            style={[styles.pagerHost, pagerHeight != null ? { height: pagerHeight } : null]}
             onLayout={(event) => {
               const width = event.nativeEvent.layout.width;
               if (width > 0 && width !== pageWidth) {
@@ -252,9 +265,23 @@ export function NoteletSlimSheet({
               bounces={false}
               onMomentumScrollEnd={onMomentumScrollEnd}
               style={styles.pager}
-              contentContainerStyle={styles.pagerContent}>
+              contentContainerStyle={[
+                styles.pagerContent,
+                pagerHeight != null ? { minHeight: pagerHeight } : null,
+              ]}>
               {pages.map((item, index) => (
-                <View key={item.key} style={[styles.page, { width: pageWidth || undefined }]}>
+                <View
+                  key={item.key}
+                  style={[
+                    styles.page,
+                    {
+                      width: pageWidth || undefined,
+                      minHeight: pagerHeight,
+                    },
+                  ]}
+                  onLayout={(event) => {
+                    recordPageHeight(item.key, event.nativeEvent.layout.height);
+                  }}>
                   {item.kind === 'review' ? (
                     <>
                       <View style={styles.header}>
@@ -356,17 +383,20 @@ export function NoteletSlimSheet({
               <Text style={[styles.doneButtonText, { color: theme.onAccent }]}>{primaryLabel}</Text>
             </Pressable>
 
-            {isLastPage ? (
-              <Pressable
-                style={styles.secondaryButton}
-                onPress={onDismiss}
-                accessibilityRole="button"
-                accessibilityLabel={config.doneButtonLabel}>
-                <Text style={[styles.secondaryButtonText, { color: theme.textMuted }]}>
-                  {config.doneButtonLabel}
-                </Text>
-              </Pressable>
-            ) : null}
+            {/* Always reserve the dismiss row so sheet height stays put across pages. */}
+            <Pressable
+              style={[styles.secondaryButton, !isLastPage ? styles.secondaryButtonHidden : null]}
+              onPress={onDismiss}
+              disabled={!isLastPage}
+              pointerEvents={isLastPage ? 'auto' : 'none'}
+              accessibilityRole="button"
+              accessibilityLabel={config.doneButtonLabel}
+              accessibilityElementsHidden={!isLastPage}
+              importantForAccessibility={isLastPage ? 'yes' : 'no-hide-descendants'}>
+              <Text style={[styles.secondaryButtonText, { color: theme.textMuted }]}>
+                {config.doneButtonLabel}
+              </Text>
+            </Pressable>
           </View>
         </View>
       </View>
@@ -509,6 +539,9 @@ const styles = StyleSheet.create({
   secondaryButton: {
     paddingVertical: 8,
     alignItems: 'center',
+  },
+  secondaryButtonHidden: {
+    opacity: 0,
   },
   secondaryButtonText: {
     fontSize: 15,

@@ -1,6 +1,6 @@
 {
   "name": "notelet-slim-rn",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Notelet for Expo — in-app release notes from App Store / Play What's New copy",
   "main": "src/index.ts",
   "types": "src/index.ts",
