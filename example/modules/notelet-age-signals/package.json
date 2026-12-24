@@ -1,0 +1,7 @@
+{
+  "name": "notelet-age-signals",
+  "version": "1.0.0",
+  "description": "Play Age Signals and Declared Age Range bridge for the Notelet Slim RN demo.",
+  "main": "src/index.ts",
+  "private": true
+}

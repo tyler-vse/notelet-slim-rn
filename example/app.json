@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Notelet Slim RN",
+    "slug": "notelet-slim-rn-demo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "noteletslimrn",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.setsynccentral.noteletslimrn",
+      "entitlements": {
+        "com.apple.developer.declared-age-range": true
+      },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.setsynccentral.noteletslimrn",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#000000"
+      }
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#0E1216"
+        }
+      ],
+      "expo-font"
+    ]
+  }
+}

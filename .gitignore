@@ -1,5 +1,10 @@
-# Demo / store / private (not part of the public package)
-/example/
+# Demo app is tracked for review. Keep it out of the npm package via package.json "files".
+# Generated native projects stay local.
+/example/android/
+/example/ios/
+/example/.expo/
+example/**/android/build/
+example/**/ios/build/
 /design/
 .cursor/
 
