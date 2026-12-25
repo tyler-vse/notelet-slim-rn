@@ -13,6 +13,12 @@
     "type": "git",
     "url": "git+https://github.com/tyler-vse/notelet-slim-rn.git"
   },
+  "files": [
+    "src",
+    "parse-store-notes.cjs",
+    "README.md",
+    "LICENSE"
+  ],
   "peerDependencies": {
     "@react-native-async-storage/async-storage": ">=2.0.0",
     "expo-application": ">=55.0.0",

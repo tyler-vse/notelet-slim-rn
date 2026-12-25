@@ -90,6 +90,10 @@ Defaults (overridable via `configuration`):
 
 `{store}` becomes `App Store` or `Google Play` by platform.
 
+## Playground demo
+
+The Google Play demo (`com.setsynccentral.noteletslimrn`) lives in [`example/`](example/). It is not part of the published npm package. On launch, the demo asks the store or operating system for an age range only when that platform says the request is required, stores only the resulting age bracket on the device, and explains why on the What's New sheet.
+
 ## TestFlight
 
 Apple's TestFlight **What to Test** banner is shown by the TestFlight app before launch — this sheet does not replace it. Auto-present runs after your app is ready (use `autoPresentReady` + `presentationDelayMs` so it appears after splash and other startup UI).
